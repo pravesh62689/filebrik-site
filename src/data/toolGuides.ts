@@ -4,6 +4,7 @@ import type { FaqItem, LimitRow, RelatedTool } from '../components/ToolArticle.a
 export interface ToolGuideData {
   howToTitle: string;
   steps: string[];
+  whyUse?: string;
   limitsTitle: string;
   limits: LimitRow[];
   overviewParagraphs: string[];
@@ -20,6 +21,7 @@ export const TOOL_GUIDES: Record<string, ToolGuideData> = {
       'Press Compress PDF Now so pdf-lib parses cross-reference tables and packs uncompressed objects into dense object streams.',
       'Compare the before-and-after kilobyte telemetry card and save the newly generated compressed PDF to your device.',
     ],
+    whyUse: 'Using FileBrik’s browser-based PDF compressor ensures your sensitive financial or personal documents never leave your device. Unlike online tools that upload files to remote servers, our client-side structural packing runs entirely in your browser’s local memory using the efficient pdf-lib engine. This keeps your data private and secure while significantly reducing file sizes to meet strict upload portal requirements.',
     limitsTitle: 'Compression Mechanics & File Boundaries',
     limits: [
       { label: 'Recommended Input Size', value: 'Up to 200 MB depending on device RAM' },
@@ -48,6 +50,10 @@ export const TOOL_GUIDES: Record<string, ToolGuideData> = {
       {
         q: 'What if structural compression still leaves my PDF slightly above 200 KB?',
         a: 'Extract large photo pages using PDF to JPG, shrink individual scan images inside Compress Image to KB, and wrap those compact pages back via JPG to PDF.',
+      },
+      {
+        q: 'Is it free to use?',
+        a: 'Yes, FileBrik is 100% free with no server costs, allowing unlimited compressions without registration or wait times.',
       },
     ],
     relatedTools: [

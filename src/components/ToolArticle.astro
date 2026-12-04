@@ -20,6 +20,7 @@ export interface RelatedTool {
 interface Props {
   howToTitle: string;
   steps: string[];
+  whyUse?: string;
   limitsTitle: string;
   limits: LimitRow[];
   overviewParagraphs: string[];
@@ -27,7 +28,7 @@ interface Props {
   relatedTools: RelatedTool[];
 }
 
-const { howToTitle, steps, limitsTitle, limits, overviewParagraphs, faqs, relatedTools } = Astro.props;
+const { howToTitle, steps, whyUse, limitsTitle, limits, overviewParagraphs, faqs, relatedTools } = Astro.props;
 ---
 <AdsterraUnit unit="300x250" />
 <section class="tool-guide" aria-label="Tool documentation and frequently asked questions">
@@ -37,6 +38,13 @@ const { howToTitle, steps, limitsTitle, limits, overviewParagraphs, faqs, relate
       {steps.map((s) => <li>{s}</li>)}
     </ol>
   </div>
+
+  {whyUse && (
+    <div class="guide-card">
+      <h2>Why use this tool</h2>
+      <p class="guide-prose">{whyUse}</p>
+    </div>
+  )}
 
   <div class="guide-card">
     <h2>{limitsTitle}</h2>
@@ -66,6 +74,8 @@ const { howToTitle, steps, limitsTitle, limits, overviewParagraphs, faqs, relate
       ))}
     </div>
   </div>
+
+  <AdsterraUnit unit="300x250" />
 
   <nav class="guide-card" aria-label="Related FileBrik tools">
     <h2>Related Client-Side Utilities</h2>

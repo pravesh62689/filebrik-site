@@ -6,7 +6,7 @@ const candidates = [
   'node_modules/pdfjs-dist/build/pdf.worker.min.mjs',
   'node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs',
 ];
-const src = candidates.find((p) => fs.existsSync(p));
+let src = candidates.find((p) => fs.existsSync(p));
 if (!src) {
   console.error('pdf.worker.min.mjs not found in node_modules/pdfjs-dist');
   process.exit(1);
